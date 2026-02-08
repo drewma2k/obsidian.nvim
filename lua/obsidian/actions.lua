@@ -378,11 +378,6 @@ end
 M.new_from_template = function(id, template, callback)
   local Note = require "obsidian.note"
 
-  local templates_dir = api.templates_dir()
-  if not templates_dir then
-    return log.err "Templates folder is not defined or does not exist"
-  end
-
   if id ~= nil and template ~= nil then
     local note = Note.create {
       id = id,
@@ -395,6 +390,11 @@ M.new_from_template = function(id, template, callback)
       note:open { sync = true }
     end
     return
+  end
+
+  local templates_dir = api.templates_dir()
+  if not templates_dir then
+    return log.err "Templates folder is not defined or does not exist"
   end
 
   Obsidian.picker.find_files {
